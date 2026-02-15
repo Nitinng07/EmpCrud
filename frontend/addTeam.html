@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <form id="createTeam">
+      <label>Team Name</label>
+      <input type="text" id="tname" />
+      <label>Proj Name</label>
+      <input type="text" id="pname" />
+      <label>TL</label>
+      <input type="text" id="tl" />
+      <label>Manager</label>
+      <input type="text" id="manager" />
+      <label>members</label>
+      <input type="text" id="members" />
+      <input type="submit" />
+    </form>
+
+    <script>
+      function divert() {
+        window.location.href = "addTeam.html";
+      }
+
+      function addTeam() {
+        const loginData = {
+          name: document.getElementById("tname").value,
+          project: document.getElementById("pname").value,
+          tl: document.getElementById("tl").value,
+          manager: document.getElementById("manager").value,
+          members: document.getElementById("members").value,
+        };
+
+        fetch("http://localhost:8080/teams", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(loginData),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.message === "ADDED") {
+              alert("Team added successfully");
+            } else {
+              alert("Team not added");
+            }
+          })
+          .catch((err) => alert(err));
+      }
+
+      document.getElementById("createTeam").addEventListener("submit", (e) => {
+        e.preventDefault();
+        addTeam();
+      });
+    </script>
+  </body>
+</html>
+<section class="actions">
+        <button class="primary" onclick="divert()">👥 Add Teams</button>
+      </section>
+      <div>
+        <section class="actions">
+          <button class="primary" onclick="fetchTeams()">
+            👥 Get All Teams
+          </button>
+        </section>
+
+        <!-- Teams Table-->
+        <section id="teamContainer" class="table-card" style="display: none">
+          <h3>Team List</h3>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Id</th>
+                <th>Team Name</th>
+                <th>Project</th>
+                <th>Team Leader</th>
+                <th>Manager</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="teamTable"></tbody>
+          </table>
+        </section>
+      </div>
+
+
+      // FETCH_TEAMS
+async function loadTeams() {
+  const response = await fetch("/teams", {
+    headers: {
+      Authorization: "Bearer " + localStorage.getItem("token")
+    }
+  });
+
+  const data = await response.json();
+  const teams = data.data;
+
+  const table = document.getElementById("teamTable");
+  table.innerHTML = "";
+
+  teams.forEach(team => {
+    table.innerHTML += `
+      <tr>
+        <td>${team.id}</td>
+        <td>${team.name}</td>
+        <td>${team.project}</td>
+        <td>${team.tl ? team.tl.email : "-"}</td>
+        <td>${team.manager ? team.manager.email : "-"}</td>
+      </tr>
+    `;
+  });
+
+  document.getElementById("teamContainer").style.display = "block";
+}

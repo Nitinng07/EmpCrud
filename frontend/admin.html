@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <!-- ===== Header ===== -->
+    <header>
+      <div class="title">Admin Panel – EMS</div>
+
+      <div id="links">
+        <a href="#">About</a>
+        <a href="#" onclick="logout()">Logout</a>
+      </div>
+    </header>
+
+    <!-- ===== Main ===== -->
+    <main>
+      <!-- Welcome -->
+      <section class="welcome-card">
+        <h2 id="welcome"></h2>
+        <p>You have full access to manage employees and system data.</p>
+      </section>
+
+      <h2>Admin Dashboard</h2>
+
+      <div class="stats">
+        <div class="card">
+          <h3>Total Users</h3>
+          <p id="totalCount">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Employees</h3>
+          <p id="empCount">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Admins</h3>
+          <p id="adminCount">0</p>
+        </div>
+      </div>
+
+      <!-- Admin Actions -->
+      <section class="actions">
+        <button class="primary" onclick="fetchUsers()">
+          👥 Get All Employees
+        </button>
+      </section>
+      <!-- Emp Table -->
+      <section id="tableContainer" class="table-card" style="display: none">
+        <h3>Employee List</h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Position</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="userTable"></tbody>
+        </table>
+      </section>
+
+      <!-- ===== Team Actions ===== -->
+      <section class="actions">
+        <button class="primary" onclick="loadTeams()">📁 View Teams</button>
+        <button class="primary" onclick="toggleTeamForm()">
+          ➕ Create Team
+        </button>
+      </section>
+      <section id="teamFormSection" class="table-card" style="display: none">
+        <h3>Create Team</h3>
+
+        <input type="text" id="teamName" placeholder="Team Name" /><br /><br />
+        <input
+          type="text"
+          id="teamProject"
+          placeholder="Project Name"
+        /><br /><br />
+        <input type="text" id="teamTL" placeholder="TL Email" /><br /><br />
+        <input
+          type="text"
+          id="teamManager"
+          placeholder="Manager Email"
+        /><br /><br />
+
+        <button onclick="createTeam()">Save Team</button>
+      </section>
+      <section id="teamTableSection" class="table-card" style="display: none">
+        <h3>Teams</h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Project</th>
+              <th>TL</th>
+              <th>Manager</th>
+              <th>Members</th>
+              <th>View Members</th>
+              <th>Add Member</th>
+            </tr>
+          </thead>
+          <tbody id="teamTableBody"></tbody>
+        </table>
+      </section>
+
+      <div class="charts">
+        <div class="chart-box">
+          <canvas id="barChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="pieChart"></canvas>
+        </div>
+      </div>
+    </main>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>

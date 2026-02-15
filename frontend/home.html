@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Home</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="title">Employee Management System</div>
+
+    <div id="links">
+      <div id="aboutus">
+        <a href="#">About</a>
+      </div>
+      <div id="logout">
+        <a href="#" onclick="logout()">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Main Content ===== -->
+  <main>
+    <section class="welcome-card">
+      <h2 id="welcome"></h2>
+      <p>
+        Manage your profile, view company updates, and stay connected with your organization.
+      </p>
+    </section>
+
+    <section class="dashboard">
+      <div class="card">
+        <h3>👤 My Profile</h3>
+        <p>View and update your personal details.</p>
+        <button id="profile">View Profile</button>
+      </div>
+
+      <div class="card">
+        <h3>📋 My Details</h3>
+        <p>Check your role, contact info, and status.</p>
+        <button id="details">View Details</button>
+      </div>
+
+      <div class="card">
+        <h3>🏢 Company Info</h3>
+        <p>Know more about your organization.</p>
+        <button id="compInfo">Explore</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Script ===== -->
+  <script>
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+    if (!user) {
+      window.location.href = "login.html";
+    } else {
+      document.getElementById("welcome").innerText =
+        "Welcome, " + user.name + " 👋";
+    }
+
+    function logout() {
+      fetch("/logout", { method: "POST" }).finally(() => {
+        localStorage.removeItem("loggedInUser");
+        window.location.href = "/index.html";
+      });
+    }
+
+    document.getElementById('profile').addEventListener('click' , (e)=>{
+      window.location.href = "/profile.html"
+    })
+  </script>
+
+</body>
+</html>

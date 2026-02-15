@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+}
+
+/* ===== Global ===== */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background-color: #f4f6f8;
+  color: #333;
+}
+
+/* ===== Header ===== */
+header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  min-height: 65px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* App title */
+.title {
+  font-weight: bold;
+  font-size: 20px;
+  color: #2563eb;
+}
+
+/* ===== Navigation ===== */
+#links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+#links > div {
+  display: flex;
+}
+
+#links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+#links a:hover {
+  color: #2563eb;
+}
+
+/* ===== Headings ===== */
+h1, h3{
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* ===== Login Form Container ===== */
+#form{
+    max-width: 420px;
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* ===== Fieldset ===== */
+fieldset{
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+legend{
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+/* ===== Labels ===== */
+label{
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+}
+
+/* ===== Inputs ===== */
+input{
+    width: 100%;
+    margin-top: 6px;
+    padding: 9px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+input:focus{
+    outline: none;
+    border: 1px solid #2d89ef;
+}
+
+/* ===== Buttons ===== */
+button,
+input[type="submit"]{
+    padding: 10px 14px;
+    margin-top: 20px;
+    cursor: pointer;
+    background-color: #2d89ef;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 100%;
+}
+
+button:hover,
+input[type="submit"]:hover{
+    opacity: 0.9;
+}
+
+/* ===== Extra Login Links (Forgot password etc.) ===== */
+.form-links{
+    margin-top: 12px;
+    text-align: right;
+    font-size: 13px;
+}
+
+.form-links a{
+    text-decoration: none;
+    color: #2d89ef;
+}
+
+.form-links a:hover{
+    text-decoration: underline;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px){
+
+    header{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    #links{
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    #form{
+        margin: 30px 10px;
+        padding: 20px;
+    }
+}

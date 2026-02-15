@@ -1,0 +1,40 @@
+#head{
+    height: 80px;
+    background-color: black;
+    display: flex;
+    align-items: center;
+}
+
+#logo{
+    width: 20%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#links{
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    color: rgb(231, 235, 239);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#contact>a{
+    text-decoration: none;
+    color: rgb(173, 149, 149);
+}
+
+#help{
+    width: 30%;
+    color: aliceblue;
+    display: flex;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+    justify-content: space-around;
+}
+
+#fa-solid fa-magnifying-glass{
+    color: aliceblue;
+}

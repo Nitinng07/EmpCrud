@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/register.css" />
+  </head>
+  <body>
+    <header>
+      <div>Employee Management System</div>
+
+      <div id="links">
+        <div id="/login.html">
+          <a href="">Login</a>
+        </div>
+        <div id="/register.html">
+          <a href="">Sign up</a>
+        </div>
+        <div id="aboutus">
+          <a href="">About us</a>
+        </div>
+      </div>
+    </header>
+    <br />
+    <main>
+      <h1>Employee Registration</h1>
+
+      <form id="regForm">
+        <fieldset>
+          <legend>Registration Details</legend>
+
+          <label for="name">Name</label>
+          <input
+            id="name"
+            type="text"
+            name="name"
+            required
+            placeholder="Enter full name"
+            autocomplete="name"
+          />
+
+          <label for="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            required
+            placeholder="Enter email"
+            autocomplete="email"
+          />
+
+          <label for="phone">Mobile</label>
+          <input
+            id="phone"
+            type="tel"
+            name="phoneNo"
+            pattern="^[0-9]{10}$"
+            required
+            placeholder="10 digit mobile"
+            autocomplete="tel"
+          />
+
+          <label for="pos">Position</label>
+          <select id="pos" name="position" required>
+            <option value="">Select Position</option>
+            <option>Developer</option>
+            <option>Tester</option>
+            <option>HR</option>
+          </select>
+
+          <label for="address">Address</label>
+          <input
+            id="address"
+            type="text"
+            name="address"
+            autocomplete="street-address"
+          />
+
+          <label for="pass">Password</label>
+          <input
+            id="pass"
+            type="password"
+            name="pass"
+            minlength="6"
+            required
+            autocomplete="new-password"
+          />
+          <small>Minimum 6 characters</small>
+
+          <button type="submit">Register</button>
+        </fieldset>
+      </form>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
